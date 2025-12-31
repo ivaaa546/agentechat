@@ -24,7 +24,7 @@ const mockWebhookPayload = {
 };
 
 async function testWebhook() {
-    console.log('🧪 Probando Webhook...\n');
+    console.log('Probando Webhook...\n');
     console.log('Payload a enviar:', JSON.stringify(mockWebhookPayload, null, 2));
     console.log('');
 
@@ -33,11 +33,11 @@ async function testWebhook() {
             headers: { 'Content-Type': 'application/json' }
         });
 
-        console.log('✅ Respuesta del webhook:', response.data);
-        console.log('\n💡 Revisa los logs del servidor para ver el proceso completo');
+        console.log('Respuesta del webhook:', response.data);
+        console.log('\nRevisa los logs del servidor para ver el proceso completo');
 
     } catch (error) {
-        console.error('❌ Error al enviar webhook:', error.message);
+        console.error('Error al enviar webhook:', error.message);
         if (error.response) {
             console.error('Detalles:', error.response.data);
         }
@@ -48,10 +48,10 @@ async function testWebhook() {
 async function checkHealth() {
     try {
         const response = await axios.get('http://localhost:3000/api/webhook/health');
-        console.log('✅ Webhook health check:', response.data);
+        console.log('Webhook health check:', response.data);
         console.log('');
     } catch (error) {
-        console.error('❌ El servidor no está respondiendo. Asegúrate de ejecutar: npm run dev');
+        console.error('El servidor no está respondiendo. Asegúrate de ejecutar: npm run dev');
         process.exit(1);
     }
 }

@@ -1,4 +1,3 @@
-
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 
@@ -16,7 +15,7 @@ async function findWorkingModel() {
     const apiKey = process.env.GEMINI_API_KEY;
     const genAI = new GoogleGenerativeAI(apiKey);
 
-    console.log("🔍 Buscando un modelo con cuota disponible...");
+    console.log("Buscando un modelo con cuota disponible...");
 
     for (const modelName of candidates) {
         process.stdout.write(`Probando ${modelName}... `);
@@ -24,20 +23,20 @@ async function findWorkingModel() {
             const model = genAI.getGenerativeModel({ model: modelName });
             const result = await model.generateContent("Test corto.");
             const response = await result.response;
-            console.log(`✅ ¡ÉXITO!`);
-            console.log(`💡 Usa este modelo: ${modelName}`);
+            console.log(`¡ÉXITO!`);
+            console.log(`Usa este modelo: ${modelName}`);
             return; // Terminar al encontrar uno
         } catch (error) {
             if (error.message.includes('429') || error.message.includes('quota')) {
-                console.log(`❌ Cuota excedida.`);
+                console.log(`Cuota excedida.`);
             } else if (error.message.includes('404')) {
-                console.log(`❌ No encontrado/No soportado.`);
+                console.log(`No encontrado/No soportado.`);
             } else {
-                console.log(`❌ Error: ${error.message.split(':')[0]}`);
+                console.log(`Error: ${error.message.split(':')[0]}`);
             }
         }
     }
-    console.log("⚠️ No se encontraron modelos disponibles en la lista de candidatos.");
+    console.log("No se encontraron modelos disponibles en la lista de candidatos.");
 }
 
 findWorkingModel();

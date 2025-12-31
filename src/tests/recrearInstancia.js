@@ -15,18 +15,18 @@ async function recrearInstancia() {
         'Content-Type': 'application/json'
     };
 
-    console.log('🗑️  Eliminando instancia antigua...');
+    console.log('Eliminando instancia antigua...');
     try {
         await axios.delete(`${EVOLUTION_URL}/instance/delete/${INSTANCE_NAME}`, { headers });
-        console.log('✅ Instancia eliminada\n');
+        console.log('Instancia eliminada\n');
     } catch (error) {
-        console.log('⚠️  Instancia no existía o ya fue eliminada\n');
+        console.log('Instancia no existía o ya fue eliminada\n');
     }
 
     // Esperar un segundo
     await new Promise(resolve => setTimeout(resolve, 1000));
 
-    console.log('🔄 Creando nueva instancia...');
+    console.log('Creando nueva instancia...');
     try {
         const response = await axios.post(`${EVOLUTION_URL}/instance/create`, {
             instanceName: INSTANCE_NAME,
@@ -34,17 +34,17 @@ async function recrearInstancia() {
             integration: 'WHATSAPP-BAILEYS'
         }, { headers });
 
-        console.log('✅ Instancia creada!\n');
+        console.log('Instancia creada!\n');
 
         if (response.data.qrcode) {
-            console.log('📱 QR CODE ENCONTRADO!');
+            console.log('QR CODE ENCONTRADO!');
             console.log('=====================================');
             console.log('Base64:', response.data.qrcode.base64?.substring(0, 100) + '...');
-            console.log('\n🔗 Copia este base64 completo y pégalo en el navegador:');
+            console.log('\nCopia este base64 completo y pégalo en el navegador:');
             console.log(response.data.qrcode.base64);
             console.log('=====================================\n');
         } else {
-            console.log('⚠️  QR no incluido en respuesta. Consultando...\n');
+            console.log('QR no incluido en respuesta. Consultando...\n');
 
             // Esperar un segundo
             await new Promise(resolve => setTimeout(resolve, 1000));
@@ -53,16 +53,16 @@ async function recrearInstancia() {
             const qrResponse = await axios.get(`${EVOLUTION_URL}/instance/connect/${INSTANCE_NAME}`, { headers });
 
             if (qrResponse.data.base64) {
-                console.log('📱 QR CODE ENCONTRADO!');
+                console.log('QR CODE ENCONTRADO!');
                 console.log('=====================================');
-                console.log('🔗 Copia este base64 completo y pégalo en el navegador:');
+                console.log('Copia este base64 completo y pégalo en el navegador:');
                 console.log(qrResponse.data.base64);
                 console.log('=====================================\n');
             }
         }
 
     } catch (error) {
-        console.error('❌ Error:', error.response?.data || error.message);
+        console.error('Error:', error.response?.data || error.message);
     }
 }
 

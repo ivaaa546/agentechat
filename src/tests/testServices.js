@@ -20,11 +20,11 @@ async function testGeminiService() {
 
     try {
         const response = await generateResponse(userMessage, contextText, systemPrompt);
-        console.log('\n📝 Pregunta:', userMessage);
-        console.log('🤖 Respuesta:', response);
-        console.log('\n✅ Prueba exitosa!\n');
+        console.log('\nPregunta:', userMessage);
+        console.log('Respuesta:', response);
+        console.log('\nPrueba exitosa!\n');
     } catch (error) {
-        console.error('\n❌ Error en la prueba:', error.message, '\n');
+        console.error('\nError en la prueba:', error.message, '\n');
     }
 }
 

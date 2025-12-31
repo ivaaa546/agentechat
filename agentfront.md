@@ -1,11 +1,11 @@
-# 💻 Project: Chatbot SaaS Frontend (Next.js)
+# Project: Chatbot SaaS Frontend (Next.js)
 
-## 📌 Descripción
+## Descripción
 Panel de administración (Dashboard) para que los dueños de negocios gestionen sus chatbots, carguen documentos, vean el historial de mensajes y aprueben nuevos registros.
 
 ---
 
-## 🛠 Tech Stack Recomendado
+## Tech Stack Recomendado
 - **Framework:** Next.js 14+ (App Router)
 - **Lenguaje:** TypeScript / JavaScript
 - **Styling:** Tailwind CSS + Shadcn/UI (Componentes modernos)
@@ -15,7 +15,7 @@ Panel de administración (Dashboard) para que los dueños de negocios gestionen 
 
 ---
 
-## 🗺️ Estructura de Vistas (Vistas Principales)
+## Estructura de Vistas (Vistas Principales)
 
 ### 1. Public / Auth
 - `/login`: Acceso para administradores.
@@ -33,7 +33,7 @@ Panel de administración (Dashboard) para que los dueños de negocios gestionen 
 
 ---
 
-## 🔌 Conexión con el Backend
+## Conexión con el Backend
 - **Base URL:** `http://localhost:3000/api` (o la URL de producción).
 - **Endpoints Clave:**
   - `POST /register`: Solicitud de acceso.
@@ -44,14 +44,14 @@ Panel de administración (Dashboard) para que los dueños de negocios gestionen 
 
 ---
 
-## 🎨 Guía de Estilo y UX
+## Guía de Estilo y UX
 - **Modo:** Dark Mode / Light Mode mediante `next-themes`.
 - **Feedback:** Uso de Toasts (Sonner o React Hot Toast) para confirmar subidas de archivos y aprobaciones.
 - **Layout:** Sidebar lateral persistente en la sección administrativa.
 
 ---
 
-## 📝 Reglas de Desarrollo Frontend
+## Reglas de Desarrollo Frontend
 1. **Validación:** Validar formularios en el lado del cliente (Zod + React Hook Form).
 2. **Seguridad:** Almacenar tokens de sesión de forma segura o usar Supabase Auth Helpers.
 3. **Optimización:** Usar Server Components donde sea posible para mayor velocidad.

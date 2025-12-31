@@ -26,7 +26,7 @@ export async function searchDocuments(query, clientId) {
             words.push(query.toLowerCase().trim());
         }
 
-        console.log(`🔍 Buscando palabras clave: ${words.join(', ')}`);
+        console.log(`Buscando palabras clave: ${words.join(', ')}`);
 
         // 2. Realizar búsquedas por cada palabra clave
         // Nota: En una implementación ideal usaríamos pgvector o Full Text Search.
@@ -50,14 +50,14 @@ export async function searchDocuments(query, clientId) {
         const uniqueContent = [...new Set(allMatches.map(doc => doc.content))];
 
         if (uniqueContent.length === 0) {
-            console.log('⚠️ No se encontraron coincidencias para las palabras clave.');
+            console.log('No se encontraron coincidencias para las palabras clave.');
             return '';
         }
 
         // Combinar los contenidos encontrados (máximo 5 para no saturar el contexto)
         const combinedContent = uniqueContent.slice(0, 5).join('\n\n');
 
-        console.log(`✅ Documentos encontrados para "${query}": ${uniqueContent.length} fragmentos.`);
+        console.log(`Documentos encontrados para "${query}": ${uniqueContent.length} fragmentos.`);
         return combinedContent;
 
     } catch (err) {

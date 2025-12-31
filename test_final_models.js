@@ -1,4 +1,3 @@
-
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 
@@ -10,10 +9,10 @@ async function testSpecificModel(modelName) {
     try {
         const model = genAI.getGenerativeModel({ model: modelName });
         const result = await model.generateContent("Responder con un solo punto.");
-        console.log(`✅ ${modelName} funciona.`);
+        console.log(`${modelName} funciona.`);
         return true;
     } catch (e) {
-        console.log(`❌ ${modelName} falló: ${e.message.substring(0, 50)}...`);
+        console.log(`${modelName} falló: ${e.message.substring(0, 50)}...`);
         return false;
     }
 }

@@ -51,17 +51,17 @@ export async function handleWebhook(req, res) {
 
         // Si el remoteJid es el mismo que el dueño, ignoramos para no entrar en bucle
         if (ownerJid && remoteJid.includes(ownerJid.split('@')[0])) {
-            console.log(`[Webhook] ⏭ Ignorando mensaje: El destinatario es el propio bot o dueño (${remoteJid})`);
+            console.log(`[Webhook] Ignorando mensaje: El destinatario es el propio bot o dueño (${remoteJid})`);
             return;
         }
 
         // --- MANEJO DE LIDs (Linked Devices - @lid) ---
         if (remoteJid.includes('@lid')) {
-            console.log(`[Webhook] ⚠️ LID detectado: ${remoteJid}`);
+            console.log(`[Webhook] LID detectado: ${remoteJid}`);
 
             // 1. Intentar obtener el número real desde 'participant'
             if (data.key.participant && data.key.participant.includes('@s.whatsapp.net')) {
-                console.log(`[Webhook] ✅ Real JID desde participant: ${data.key.participant}`);
+                console.log(`[Webhook] Real JID desde participant: ${data.key.participant}`);
                 remoteJid = data.key.participant;
             } else {
                 // 2. Intentar buscar rápido en la API
@@ -69,7 +69,7 @@ export async function handleWebhook(req, res) {
                 const fastRealJid = contactInfo?.id || (Array.isArray(contactInfo) && contactInfo[0]?.id);
 
                 if (fastRealJid && fastRealJid.includes('@s.whatsapp.net')) {
-                    console.log(`[Webhook] ✅ Real JID desde findContact: ${fastRealJid}`);
+                    console.log(`[Webhook] Real JID desde findContact: ${fastRealJid}`);
                     remoteJid = fastRealJid;
                 } else {
                     // 3. Fallback pesado: Escanear lista completa de contactos
@@ -77,7 +77,7 @@ export async function handleWebhook(req, res) {
                     if (slowRealJid) {
                         remoteJid = slowRealJid;
                     } else {
-                        console.log(`[Webhook] ⚠️ No se pudo resolver el LID ${remoteJid}. Se intentará usar tal cual.`);
+                        console.log(`[Webhook] No se pudo resolver el LID ${remoteJid}. Se intentará usar tal cual.`);
                     }
                 }
             }
@@ -92,10 +92,10 @@ export async function handleWebhook(req, res) {
 
         if (!userMessage) return;
 
-        console.log(`[Webhook] 📩 Mensaje de ${remoteJid}: "${userMessage.substring(0, 50)}..."`);
+        console.log(`[Webhook] Mensaje de ${remoteJid}: "${userMessage.substring(0, 50)}"...`);
 
         // PASO 3: Buscar al cliente en Supabase usando la instancia
-        console.log(`🔍 Buscando cliente en DB para instancia: ${instanceId}`);
+        console.log(`Buscando cliente en DB para instancia: ${instanceId}`);
         const { data: client, error: clientError } = await supabase
             .from('clients')
             .select('*')
@@ -104,15 +104,15 @@ export async function handleWebhook(req, res) {
             .single();
 
         if (clientError) {
-            console.error('❌ Error Supabase buscando cliente:', clientError);
+            console.error('Error Supabase buscando cliente:', clientError);
         }
 
         if (!client) {
-            console.error('❌ Cliente NO encontrado para la instancia:', instanceId);
+            console.error('Cliente NO encontrado para la instancia:', instanceId);
             return;
         }
 
-        console.log(`✅ Cliente encontrado: ${client.business_name} (ID: ${client.id})`);
+        console.log(`Cliente encontrado: ${client.business_name} (ID: ${client.id})`);
 
         // PASO 4: Generar respuesta con Gemini usando el knowledge_text del cliente
         let aiResponse;
@@ -123,7 +123,7 @@ export async function handleWebhook(req, res) {
                 client.system_prompt || 'Eres un asistente virtual amable y profesional.',
                 client.id // ID del cliente para RAG
             );
-            console.log(`🤖 Respuesta generada: ${aiResponse.substring(0, 100)}...`);
+            console.log(`Respuesta generada: ${aiResponse.substring(0, 100)}...`);
         } catch (aiError) {
             console.error(' Error al generar respuesta con IA:', aiError.message);
             if (aiError.message.includes('Quota') || aiError.message.includes('429')) {
@@ -137,7 +137,7 @@ export async function handleWebhook(req, res) {
         try {
             const sendResult = await sendMessage(instanceId, remoteJid, aiResponse);
             if (sendResult?.skipped) {
-                console.log('⏭️ Envío omitido (número no existe o LID irresoluble)');
+                console.log('Envío omitido (número no existe o LID irresoluble)');
             } else {
                 console.log(' Respuesta enviada exitosamente');
             }
@@ -163,9 +163,9 @@ export async function handleWebhook(req, res) {
                 message: aiResponse,
             });
 
-            console.log('💾 Historial guardado en Supabase');
+            console.log('Historial guardado en Supabase');
         } catch (historyError) {
-            console.error('⚠️ Error al guardar historial:', historyError.message);
+            console.error('Error al guardar historial:', historyError.message);
             // No bloqueamos el flujo si falla el guardado del historial
         }
 

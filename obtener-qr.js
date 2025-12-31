@@ -40,7 +40,7 @@ async function obtenerQR() {
                 console.log('='.repeat(60));
                 console.log('QR CODE ENCONTRADO!');
                 console.log('='.repeat(60));
-                console.log('\n📱 COPIA TODO ESTO Y PÉGALO EN EL NAVEGADOR:\n');
+                console.log('\nCOPIA TODO ESTO Y PÉGALO EN EL NAVEGADOR:\n');
                 console.log(data.base64);
                 console.log('\n' + '='.repeat(60));
 
@@ -68,17 +68,17 @@ async function obtenerQR() {
     </style>
 </head>
 <body>
-    <h1>📱 Escanea este QR con WhatsApp</h1>
+    <h1>Escanea este QR con WhatsApp</h1>
     <img src="${data.base64}" alt="QR Code">
     <p>WhatsApp → Configuración → Dispositivos vinculados → Vincular dispositivo</p>
 </body>
 </html>
 `;
                 fs.writeFileSync('qr-code.html', html);
-                console.log('\n✅ QR guardado en: qr-code.html');
-                console.log('👉 Abre ese archivo en tu navegador para ver el QR\n');
+                console.log('\nQR guardado en: qr-code.html');
+                console.log('Abre ese archivo en tu navegador para ver el QR\n');
             } else {
-                console.log('❌ No se encontró el QR. Respuesta:', JSON.stringify(data, null, 2));
+                console.log('No se encontró el QR. Respuesta:', JSON.stringify(data, null, 2));
             }
         } catch (error) {
             console.log('El endpoint /connect no funcionó. Probando /qr...');
@@ -91,7 +91,7 @@ async function obtenerQR() {
         }
 
     } catch (error) {
-        console.error('❌ Error:', error.response?.data || error.message);
+        console.error('Error:', error.response?.data || error.message);
     }
 }
 

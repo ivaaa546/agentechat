@@ -1,4 +1,3 @@
-
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import dotenv from 'dotenv';
 
@@ -19,9 +18,9 @@ async function listModels() {
     try {
         const model = genAI.getGenerativeModel({ model: 'gemini-pro' });
         const result = await model.generateContent("Test");
-        console.log("✅ 'gemini-pro' funciona.");
+        console.log("'gemini-pro' funciona.");
     } catch (e) {
-        console.log("❌ 'gemini-pro' falló:", e.message);
+        console.log("'gemini-pro' falló:", e.message);
     }
 }
 

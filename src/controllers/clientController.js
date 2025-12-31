@@ -126,7 +126,7 @@ export const getClientQR = async (req, res) => {
         // 2. Si NO tiene instancia, crear una nueva
         if (!currentInstanceName) {
             currentInstanceName = `client_${client.id.replace(/-/g, '').substring(0, 10)}`; // Nombre seguro
-            console.log(`🆕 Creando nueva instancia para cliente: ${currentInstanceName}`);
+            console.log(`Creando nueva instancia para cliente: ${currentInstanceName}`);
 
             try {
                 const createUrl = `${env.EVOLUTION_API_URL}/instance/create`;
@@ -152,14 +152,14 @@ export const getClientQR = async (req, res) => {
 
             } catch (createError) {
                 // Si ya existe (puedo pasar si falló la actualización en BD antes), intentamos usarla
-                console.log('⚠️ La instancia podría ya existir, intentando conectar...');
+                console.log('La instancia podría ya existir, intentando conectar...');
             }
         }
 
         // 3. Solicitar QR de conexión (si no lo obtuvimos al crear)
         if (!qrCode) {
             const connectUrl = `${env.EVOLUTION_API_URL}/instance/connect/${currentInstanceName}`;
-            console.log(`📡 Solicitando QR a: ${connectUrl}`);
+            console.log(`Solicitando QR a: ${connectUrl}`);
 
             const connectResponse = await axios.get(connectUrl, {
                 headers: { 'apikey': env.EVOLUTION_API_KEY }
@@ -179,7 +179,7 @@ export const getClientQR = async (req, res) => {
         // Manejo específico: Si la instancia no existe en Evolution (404) pero sí en BD (o intentamos usarla)
         // Usamos currentInstanceName que guardamos antes del error
         if (error.response && error.response.status === 404 && currentInstanceName) {
-            console.log(`⚠️ La instancia ${currentInstanceName} no existe (404). Recreando...`);
+            console.log(`La instancia ${currentInstanceName} no existe (404). Recreando...`);
             try {
                 const createUrl = `${env.EVOLUTION_API_URL}/instance/create`;
                 const createResponse = await axios.post(createUrl, {
@@ -193,19 +193,19 @@ export const getClientQR = async (req, res) => {
                 const responseData = createResponse.data;
                 const qrCode = responseData.qrcode?.base64;
 
-                console.log('✅ Enviando QR recuperado al frontend');
+                console.log('Enviando QR recuperado al frontend');
                 return res.status(200).json({
                     ...responseData,
                     qr: qrCode
                 });
 
             } catch (recreateError) {
-                console.error('❌ Error fatal recreando instancia:', recreateError.message);
+                console.error('Error fatal recreando instancia:', recreateError.message);
                 return res.status(500).json({ error: 'No se pudo recuperar la instancia. Contacte soporte.' });
             }
         }
 
-        console.error('❌ Error obteniendo QR:', error.message);
+        console.error('Error obteniendo QR:', error.message);
         if (error.response) {
             return res.status(error.response.status).json(error.response.data);
         }

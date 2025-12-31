@@ -34,7 +34,7 @@ export async function processAndSaveFile(file, clientId) {
     let fileUrl = '';
 
     try {
-        console.log(`🚀 Iniciando procesamiento de archivo: ${file.originalname} para Cliente ID: ${clientId}`);
+        console.log(`Iniciando procesamiento de archivo: ${file.originalname} para Cliente ID: ${clientId}`);
 
         if (!clientId) {
             throw new Error('El Client ID es obligatorio para procesar archivos.');
@@ -64,7 +64,7 @@ export async function processAndSaveFile(file, clientId) {
             .getPublicUrl(storageFileName);
 
         fileUrl = publicUrlData.publicUrl;
-        console.log(`✅ Archivo subido a Storage: ${fileUrl}`);
+        console.log(`Archivo subido a Storage: ${fileUrl}`);
 
 
         // --- PASO B: Procesamiento del contenido ---
@@ -97,7 +97,7 @@ export async function processAndSaveFile(file, clientId) {
             file.mimetype === 'text/x-comma-separated-values' ||
             file.mimetype === 'text/comma-separated-values'
         ) {
-            console.log('📊 Procesando CSV...');
+            console.log('Procesando CSV...');
 
             const rawResults = [];
             await new Promise((resolve, reject) => {
@@ -136,7 +136,7 @@ Stock: ${stock}.`;
             });
 
         } else if (file.mimetype.includes('excel') || file.mimetype.includes('spreadsheet')) {
-            console.log('📊 Procesando Excel (.xlsx / .xls)...');
+            console.log('Procesando Excel (.xlsx / .xls)...');
 
             // Leer buffer con xlsx
             const workbook = xlsx.read(fileContent, { type: 'buffer' });
@@ -156,7 +156,7 @@ Stock: ${stock}.`;
                 }
             }
 
-            console.log(`✅ Fila de cabecera Excel detectada en índice: ${headerRowIndex}`);
+            console.log(`Fila de cabecera Excel detectada en índice: ${headerRowIndex}`);
             const rawResults = xlsx.utils.sheet_to_json(sheet, { range: headerRowIndex });
 
             console.log(`Filas encontradas en Excel: ${rawResults.length}`);
@@ -193,7 +193,7 @@ Stock: ${stock}.`;
             throw new Error('Tipo de archivo no soportado para extracción de texto.');
         }
 
-        console.log(`📝 Se generaron ${documentsToSave.length} fragmentos/documentos.`);
+        console.log(`Se generaron ${documentsToSave.length} fragmentos/documentos.`);
 
 
         // --- Guardar en tabla 'documents' ---
@@ -208,7 +208,7 @@ Stock: ${stock}.`;
         return { success: true, message: 'Archivo procesado correctamente', count: documentsToSave.length };
 
     } catch (error) {
-        console.error('❌ Error en processAndSaveFile:', error);
+        console.error('Error en processAndSaveFile:', error);
         throw error;
     } finally {
         // --- PASO C: Limpieza ---

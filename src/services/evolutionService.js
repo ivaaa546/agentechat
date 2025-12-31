@@ -20,14 +20,14 @@ export async function sendMessage(instanceId, remoteJid, text) {
 
         // Los LIDs NO pueden recibir mensajes directamente via Evolution API v2 (da error 400)
         if (target.includes('@lid')) {
-            console.log(`⚠️ Registro: Intento de envío a LID ${target} saltado (no soportado para envío)`);
+            console.log(`Registro: Intento de envío a LID ${target} saltado (no soportado para envío)`);
             return { skipped: true, reason: 'lid_not_supported' };
         }
 
         // Verificar existencia para números normales
         const exists = await checkNumberExists(instanceId, target);
         if (!exists) {
-            console.log(`⚠️ Registro: El número ${target} no parece existir en WhatsApp.`);
+            console.log(`Registro: El número ${target} no parece existir en WhatsApp.`);
             return { skipped: true, reason: 'number_not_exists' };
         }
 
@@ -45,10 +45,10 @@ export async function sendMessage(instanceId, remoteJid, text) {
 
         console.log(`[Evolution] Enviando mensaje a: ${target}`);
         const response = await axios.post(url, payload, { headers });
-        console.log(`✅ Mensaje enviado a ${target}`);
+        console.log(`Mensaje enviado a ${target}`);
         return response.data;
     } catch (error) {
-        console.error('❌ Error al enviar mensaje via Evolution API:', error.message);
+        console.error('Error al enviar mensaje via Evolution API:', error.message);
         if (error.response) {
             console.error('Detalles:', JSON.stringify(error.response.data, null, 2));
         }
@@ -80,15 +80,15 @@ export async function findContact(instanceId, jid) {
         // La API devuelve un array de contactos
         const data = response.data;
         if (Array.isArray(data) && data.length > 0) {
-            console.log(`✅ Contacto encontrado: ${data[0].name || data[0].pushName || 'Sin nombre'} (${jid})`);
+            console.log(`Contacto encontrado: ${data[0].name || data[0].pushName || 'Sin nombre'} (${jid})`);
             return data[0];
         }
 
-        console.log(`⚠️ Contacto ${jid} no encontrado en la lista de contactos.`);
+        console.log(`Contacto ${jid} no encontrado en la lista de contactos.`);
         return null;
 
     } catch (error) {
-        console.error(`⚠️ Error buscando contacto ${jid}:`, error.message);
+        console.error(`Error buscando contacto ${jid}:`, error.message);
         return null;
     }
 }
@@ -106,7 +106,7 @@ export async function resolveLid(instanceId, lid) {
             'Content-Type': 'application/json'
         };
 
-        console.log(`🔍 Intentando listar contactos para resolver LID ${lid}...`);
+        console.log(`Intentando listar contactos para resolver LID ${lid}...`);
         const response = await axios.post(url, {}, { headers }); // Enviar vacío para traer todos
 
         const contacts = Array.isArray(response.data) ? response.data : (response.data.data || []);
@@ -115,13 +115,13 @@ export async function resolveLid(instanceId, lid) {
         const contact = contacts.find(c => c.id === lid || c.lid === lid || c.number === lid.split('@')[0]);
 
         if (contact && contact.id && contact.id.includes('@s.whatsapp.net')) {
-            console.log(`✅ LID ${lid} resuelto a ${contact.id} (Nombre: ${contact.pushName || 'N/A'})`);
+            console.log(`LID ${lid} resuelto a ${contact.id} (Nombre: ${contact.pushName || 'N/A'})`);
             return contact.id;
         }
 
         return null;
     } catch (error) {
-        console.error(`❌ Error en resolveLid (v2):`, error.message);
+        console.error(`Error en resolveLid (v2):`, error.message);
         return null;
     }
 }
@@ -143,7 +143,7 @@ export async function getOwnerJID(instanceId) {
         }
         return null;
     } catch (error) {
-        console.error('❌ Error obteniendo Owner JID:', error.message);
+        console.error('Error obteniendo Owner JID:', error.message);
         return null;
     }
 }
@@ -158,7 +158,7 @@ export async function checkNumberExists(instanceId, number) {
     try {
         // Para LIDs (@lid), asumimos que existen ya que son JIDs válidos de WhatsApp
         if (number.includes('@lid')) {
-            console.log(`✅ Asumiendo que LID ${number} existe (JID válido)`);
+            console.log(`Asumiendo que LID ${number} existe (JID válido)`);
             return true;
         }
 
@@ -186,7 +186,7 @@ export async function checkNumberExists(instanceId, number) {
 
         return false;
     } catch (error) {
-        console.error(`⚠️ Error verificando existencia del número ${number}:`, error.message);
+        console.error(`Error verificando existencia del número ${number}:`, error.message);
         // En caso de error, asumimos que no existe para evitar envíos fallidos
         return false;
     }
@@ -202,7 +202,7 @@ export async function getInstanceStatus(instanceId) {
         const response = await axios.get(url, { headers });
         return response.data;
     } catch (error) {
-        console.error(`❌ Error al obtener estado de instancia ${instanceId}:`, error.message);
+        console.error(`Error al obtener estado de instancia ${instanceId}:`, error.message);
         throw error;
     }
 }

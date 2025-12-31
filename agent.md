@@ -1,11 +1,11 @@
-# 🤖 Project: Chatbot SaaS RAG (WhatsApp + Gemini)
+# Project: Chatbot SaaS RAG (WhatsApp + Gemini)
 
-## 📌 Descripción General
+## Descripción General
 Plataforma SaaS para crear chatbots de WhatsApp inteligentes. Utiliza IA (Google Gemini) y RAG (Retrieval-Augmented Generation) para responder basándose en documentos propios de cada empresa (PDF, CSV).
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 ### Backend (Actual)
 - **Runtime:** Node.js
@@ -22,7 +22,7 @@ Plataforma SaaS para crear chatbots de WhatsApp inteligentes. Utiliza IA (Google
 
 ---
 
-## 📂 Arquitectura del Backend (`src/`)
+## Arquitectura del Backend (`src/`)
 
 ### 1. Controladores (`controllers/`)
 - **`authController.js`**: Login administrativo y **Registro Público** de nuevos clientes (`POST /register`).
@@ -49,7 +49,7 @@ Plataforma SaaS para crear chatbots de WhatsApp inteligentes. Utiliza IA (Google
 
 ---
 
-## 🗃️ Esquema de Base de Datos (Supabase)
+## Esquema de Base de Datos (Supabase)
 
 ### Tabla: `clients`
 - `id` (UUID): PK
@@ -69,7 +69,7 @@ Plataforma SaaS para crear chatbots de WhatsApp inteligentes. Utiliza IA (Google
 
 ---
 
-## 🚀 Estado Actual (Checklist)
+## Estado Actual (Checklist)
 
 - [x] Servidor Express básico y configuración de entorno.
 - [x] Integración con Evolution API (Webhook + Envío).
@@ -80,7 +80,7 @@ Plataforma SaaS para crear chatbots de WhatsApp inteligentes. Utiliza IA (Google
 - [ ] **RAG v2**: Implementar generación de Embeddings y Búsqueda Vectorial.
 - [ ] **Frontend**: Crear Dashboard en Next.js.
 
-## 📝 Reglas de Desarrollo
+## Reglas de Desarrollo
 1.  **Seguridad**: Nunca exponer API Keys. Usar variables de entorno.
 2.  **Aislamiento**: Toda consulta a `documents` o `chat_history` DEBE filtrar por `client_id`.
 3.  **Convenciones**: Usar ES Modules (`import`/`export`). No usar `require`.

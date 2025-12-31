@@ -26,11 +26,11 @@ async function listModels() {
                 const model = genAI.getGenerativeModel({ model: modelName });
                 const result = await model.generateContent('Hola');
                 const response = await result.response;
-                console.log(`✅ ${modelName} FUNCIONA!`);
+                console.log(`${modelName} FUNCIONA!`);
                 console.log(`Respuesta: ${response.text().substring(0, 50)}...\n`);
                 break;
             } catch (error) {
-                console.log(`❌ ${modelName} falló: ${error.message}\n`);
+                console.log(`${modelName} falló: ${error.message}\n`);
             }
         }
 
