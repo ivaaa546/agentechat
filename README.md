@@ -4,7 +4,7 @@ Sistema backend escalable en **Node.js y Express** que automatiza la atención a
 
 ---
 
-## ✨ Características Principales
+## Características Principales
 
 - 📲 **Integración con WhatsApp:** Conexión bidireccional en tiempo real mediante **Evolution API**.
 - 🧠 **Base de Conocimientos con RAG:** Carga y vectorización de documentos corporativos (`PDF`, `XLSX`, `CSV`) para respuestas basadas en datos reales del negocio.
